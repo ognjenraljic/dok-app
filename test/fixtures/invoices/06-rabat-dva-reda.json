@@ -1,0 +1,73 @@
+{
+  "number": "2201",
+  "issueDate": "2026-11-25",
+  "dueDate": "2026-12-10",
+  "currency": "BAM",
+  "supplier": {
+    "name": "Komorno Drvo d.o.o.",
+    "address": "Šumska 3, 71000 Sarajevo",
+    "ib": "4200777880002",
+    "pdv": "200777880002",
+    "email": "fakture@komornodrvo.example",
+    "accounts": [
+      "338-000-22334455-39"
+    ]
+  },
+  "buyer": {
+    "name": "Enterijer Plus d.o.o.",
+    "address": "Zmaja od Bosne 90, 71000 Sarajevo",
+    "ib": "4200999000004",
+    "pdv": "200999000004"
+  },
+  "items": [
+    {
+      "no": 1,
+      "code": "H-20",
+      "desc": "Hrastova daska sušena, I klasa, debljine 25 mm, širine 120 do 180 mm, dužine 2 do 3 m",
+      "qty": 3.5,
+      "unit": "m3",
+      "price": 1480,
+      "discount": 10,
+      "base": 4662,
+      "vatRate": 17,
+      "vat": 792.54,
+      "total": 5454.54
+    },
+    {
+      "no": 2,
+      "code": "J-11",
+      "desc": "Jasenova lajsna profilisana",
+      "qty": 120,
+      "unit": "m",
+      "price": 3.6,
+      "discount": 5,
+      "base": 410.4,
+      "vatRate": 17,
+      "vat": 69.77,
+      "total": 480.17
+    },
+    {
+      "no": 3,
+      "code": "L-02",
+      "desc": "Lak za drvo na vodenoj bazi, polumat, pakovanje od deset litara sa učvršćivačem",
+      "qty": 4,
+      "unit": "kom",
+      "price": 189.9,
+      "discount": 0,
+      "base": 759.6,
+      "vatRate": 17,
+      "vat": 129.13,
+      "total": 888.73
+    }
+  ],
+  "vat": [
+    {
+      "rate": 17,
+      "base": 5832,
+      "vat": 991.44
+    }
+  ],
+  "subtotal": 5832,
+  "vatTotal": 991.44,
+  "total": 6823.44
+}

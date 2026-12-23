@@ -1,0 +1,73 @@
+{
+ "number": "ŠO-1187/2026",
+ "issueDate": "2026-12-09",
+ "supplyDate": "2026-12-07",
+ "dueDate": "2026-12-24",
+ "currency": "BAM",
+ "supplier": {
+  "name": "Šumarak Oprema d.o.o.",
+  "address": "Ćirila i Metodija 9, 74000 Doboj",
+  "ib": "4400873120006",
+  "pdv": "400873120006",
+  "phone": "053/241-887",
+  "email": "racuni@sumarak-oprema.example",
+  "accounts": [
+   "5520001234567854"
+  ]
+ },
+ "buyer": {
+  "name": "Pilana Žuborac d.o.o.",
+  "address": "Đure Đakovića bb, 74450 Brod",
+  "ib": "4401556730002",
+  "pdv": "401556730002"
+ },
+ "items": [
+  {
+   "no": 1,
+   "desc": "Lanac za motornu testeru, korak 3/8, 60 zuba",
+   "qty": 12,
+   "unit": "kom",
+   "price": 38.5,
+   "discount": 10,
+   "base": 415.8,
+   "vatRate": 17,
+   "total": 486.49
+  },
+  {
+   "no": 2,
+   "desc": "Zaštitne rukavice, veličina 10",
+   "qty": 40,
+   "unit": "par",
+   "price": 6.25,
+   "discount": 0,
+   "base": 250,
+   "vatRate": 17,
+   "total": 292.5
+  },
+  {
+   "no": 3,
+   "desc": "Ulje za podmazivanje lanca 5 l",
+   "qty": 8,
+   "unit": "kom",
+   "price": 27.9,
+   "discount": 5,
+   "base": 212.04,
+   "vatRate": 17,
+   "total": 248.09
+  },
+  {
+   "no": 4,
+   "desc": "Servis i oštrenje cirkulara",
+   "qty": 6.5,
+   "unit": "sat",
+   "price": 45,
+   "discount": 0,
+   "base": 292.5,
+   "vatRate": 17,
+   "total": 342.23
+  }
+ ],
+ "subtotal": 1170.34,
+ "vatTotal": 198.96,
+ "total": 1369.3
+}

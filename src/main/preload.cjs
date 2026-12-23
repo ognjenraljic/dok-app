@@ -1,0 +1,27 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+const on = (ch) => (cb) => { ipcRenderer.on(ch, (_e, ...a) => cb(...a)); };
+contextBridge.exposeInMainWorld('most', {
+  platform: process.platform,
+  pick: (kind) => ipcRenderer.invoke('pick', kind),
+  pathOf: (file) => { try { return webUtils.getPathForFile(file); } catch { return ''; } },
+  save: (opts) => ipcRenderer.invoke('save', opts),
+  readFile: (p) => ipcRenderer.invoke('read-file', p),
+  folder: () => ipcRenderer.invoke('folder'),
+  saveIn: (opts) => ipcRenderer.invoke('save-in', opts),
+  tableOpen: () => ipcRenderer.invoke('table-open'),
+  tableNew: (opts) => ipcRenderer.invoke('table-new', opts),
+  tableRead: (id) => ipcRenderer.invoke('table-read', id),
+  tableWrite: (opts) => ipcRenderer.invoke('table-write', opts),
+  tableUndo: (id) => ipcRenderer.invoke('table-undo', id),
+  reveal: (p) => ipcRenderer.invoke('reveal', p),
+  open: (p) => ipcRenderer.invoke('open', p),
+  printPdf: (opts) => ipcRenderer.invoke('print-pdf', opts),
+  widget: (on_) => ipcRenderer.invoke('widget', on_),
+  ollama: (op, body) => ipcRenderer.invoke('ollama', op, body),
+  dirty: (v) => ipcRenderer.send('dirty', !!v),
+  closeNow: () => ipcRenderer.send('close-now'),
+  ready: () => ipcRenderer.send('ready'),
+  testDone: (r) => ipcRenderer.send('test-done', r),
+  testWrite: (name, data) => ipcRenderer.invoke('test-write', name, data),
+  onFiles: on('files'), onAskClose: on('ask-close'), onTest: on('test'), onWidget: on('widget-state'),
+});

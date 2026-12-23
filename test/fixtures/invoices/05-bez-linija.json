@@ -1,0 +1,73 @@
+{
+  "number": "58/2026",
+  "issueDate": "2026-11-20",
+  "dueDate": "2026-12-05",
+  "currency": "EUR",
+  "supplier": {
+    "name": "Agencija Lastavica d.o.o.",
+    "address": "Njegoševa 54, 81000 Podgorica",
+    "ib": "02987654",
+    "pdv": "30/31-01234-5",
+    "email": "kontakt@lastavica.example",
+    "phone": "020 123 456",
+    "accounts": [
+      "510-8877-84"
+    ]
+  },
+  "buyer": {
+    "name": "Marina Kotor d.o.o.",
+    "address": "Stari grad 12, 85330 Kotor",
+    "ib": "03123456"
+  },
+  "items": [
+    {
+      "no": null,
+      "code": null,
+      "desc": "Zakup reklamnog prostora",
+      "qty": 2,
+      "unit": "mj",
+      "price": 350,
+      "discount": null,
+      "base": 700,
+      "vatRate": 21,
+      "vat": 147,
+      "total": 847
+    },
+    {
+      "no": null,
+      "code": null,
+      "desc": "Dizajn letka",
+      "qty": 1,
+      "unit": "kom",
+      "price": 90,
+      "discount": null,
+      "base": 90,
+      "vatRate": 21,
+      "vat": 18.9,
+      "total": 108.9
+    },
+    {
+      "no": null,
+      "code": null,
+      "desc": "Distribucija materijala",
+      "qty": 16,
+      "unit": "sat",
+      "price": 8.5,
+      "discount": null,
+      "base": 136,
+      "vatRate": 21,
+      "vat": 28.56,
+      "total": 164.56
+    }
+  ],
+  "vat": [
+    {
+      "rate": 21,
+      "base": 926,
+      "vat": 194.46
+    }
+  ],
+  "subtotal": 926,
+  "vatTotal": 194.46,
+  "total": 1120.46
+}

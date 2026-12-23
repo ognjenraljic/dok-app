@@ -1,0 +1,145 @@
+{
+  "name": "dok",
+  "productName": "Dok",
+  "version": "1.2.0",
+  "description": "Skeniran dokument u čitljiv PDF i fakture u Excel. Sve radi na tvom računaru.",
+  "author": "Dok",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "node --test",
+    "mac": "npm run build && electron-builder --mac --arm64",
+    "mac:intel": "npm run build && electron-builder --mac --x64",
+    "win": "npm run build && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource/arimo": "^5.3.1",
+    "@fontsource/tinos": "^5.3.1",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/srp": "^1.0.0",
+    "@tesseract.js-data/srp_latn": "^1.0.0",
+    "docx": "^9.19.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0",
+    "utif2": "^4.1.0"
+  },
+  "build": {
+    "appId": "app.dok.desktop",
+    "productName": "Dok",
+    "copyright": "Dok 2026",
+    "electronLanguages": [
+      "en",
+      "en-US",
+      "sr",
+      "sr-Latn",
+      "hr",
+      "bs"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "src/main/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "publish": null,
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "tiff",
+        "name": "TIFF",
+        "role": "Editor",
+        "rank": "Alternate"
+      },
+      {
+        "ext": "tif",
+        "name": "TIFF",
+        "role": "Editor",
+        "rank": "Alternate"
+      }
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "onlyLoadAppFromAsar": true,
+      "enableEmbeddedAsarIntegrityValidation": true
+    },
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "darkModeSupport": true,
+      "artifactName": "Dok-${version}-mac-${arch}.${ext}",
+      "extendInfo": {
+        "CFBundleDisplayName": "Dok"
+      }
+    },
+    "dmg": {
+      "title": "Dok ${version}",
+      "contents": [
+        {
+          "x": 150,
+          "y": 190
+        },
+        {
+          "x": 390,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Dok-${version}-windows-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Dok",
+      "uninstallDisplayName": "Dok",
+      "createDesktopShortcut": true
+    }
+  }
+}

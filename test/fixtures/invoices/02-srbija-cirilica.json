@@ -1,0 +1,92 @@
+{
+  "number": "2026-00871",
+  "issueDate": "2026-11-05",
+  "supplyDate": "2026-11-04",
+  "dueDate": "2026-11-20",
+  "currency": "RSD",
+  "supplier": {
+    "name": "Златни Клас д.о.о.",
+    "address": "Булевар ослобођења 112, 21000 Нови Сад",
+    "ib": "104567899",
+    "mb": "20876543",
+    "email": "office@zlatniklas.example",
+    "phone": "021/555-123",
+    "accounts": [
+      "160-445566-38"
+    ]
+  },
+  "buyer": {
+    "name": "Пекара Сунцокрет ПР",
+    "address": "Кнеза Милоша 7, 11000 Београд",
+    "ib": "112233446"
+  },
+  "items": [
+    {
+      "no": 1,
+      "code": "101",
+      "desc": "Брашно тип 500, џак 25 кг",
+      "qty": 30,
+      "unit": "ком",
+      "price": 1450,
+      "discount": null,
+      "base": 43500,
+      "vatRate": 10,
+      "vat": 4350,
+      "total": 47850
+    },
+    {
+      "no": 2,
+      "code": "102",
+      "desc": "Квасац свежи",
+      "qty": 15.5,
+      "unit": "кг",
+      "price": 320,
+      "discount": null,
+      "base": 4960,
+      "vatRate": 10,
+      "vat": 496,
+      "total": 5456
+    },
+    {
+      "no": 3,
+      "code": "210",
+      "desc": "Услуга достављања робе",
+      "qty": 1,
+      "unit": "ком",
+      "price": 2500,
+      "discount": null,
+      "base": 2500,
+      "vatRate": 20,
+      "vat": 500,
+      "total": 3000
+    },
+    {
+      "no": 4,
+      "code": "305",
+      "desc": "Кутије за пециво",
+      "qty": 500,
+      "unit": "ком",
+      "price": 18.4,
+      "discount": null,
+      "base": 9200,
+      "vatRate": 20,
+      "vat": 1840,
+      "total": 11040
+    }
+  ],
+  "vat": [
+    {
+      "rate": 20,
+      "base": 11700,
+      "vat": 2340
+    },
+    {
+      "rate": 10,
+      "base": 48460,
+      "vat": 4846
+    }
+  ],
+  "subtotal": 60160,
+  "vatTotal": 7186,
+  "total": 67346
+}

@@ -1,0 +1,42 @@
+name: Windows
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run win
+        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+      - uses: actions/upload-artifact@v4
+        with: { name: Dok-Windows, path: release/*.exe, compression-level: 0 }
+      - name: Instaliraj i pokreni na pravim skenovima
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem release/Dok-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Dok.exe | Select-Object -First 1
+          if (-not $exe) { throw 'Dok.exe nije instaliran' }
+          $root = (Get-Location).Path
+          function Provjeri($kind, $files) {
+            $in = ($files | ForEach-Object { "$root\test\skenovi\$_" }) -join '|'
+            $p = Start-Process $exe.FullName -ArgumentList "--provjera=$in", "--izlaz=$root\provjera", "--vrsta=$kind", "--podaci=$env:TEMP\dok-$kind", '--rok=600', '--snimci' -PassThru
+            if (-not $p.WaitForExit(660000)) { $p.Kill(); throw "Provjera $kind nije završila" }
+            Get-Content "provjera\rezultat-$kind.json"
+            if ($p.ExitCode -ne 0) { throw "Provjera $kind je pala: $($p.ExitCode)" }
+          }
+          Provjeri 'ui' @('ugovor-lat.digital.pdf')
+          Provjeri 'novo' @('dopis-cir.pdf', 'ugovor-lat.digital.pdf', 'faktura-bih.pdf', 'faktura-srb-cir.pdf', 'faktura-stil.pdf')
+          Provjeri 'pomoc' @('ugovor-lat.digital.pdf')
+          Provjeri 'pomoc-usko' @('ugovor-lat.digital.pdf')
+          Provjeri 'dokument' @('dopis-cir.pdf', 'ugovor-lat.jpg', 'faktura-stil.pdf', 'kod-cp1250.pdf', 'kod-yuscii.pdf')
+          Provjeri 'faktura' @('faktura-bih.pdf', 'faktura-srb-cir.pdf', 'faktura-stil.pdf', 'faktura-word-bih.docx', 'faktura-word-srb.docx')
+      - run: node scripts/tacnost.mjs provjera
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: provjera-windows, path: provjera }

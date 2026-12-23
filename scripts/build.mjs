@@ -1,0 +1,15 @@
+import { build } from 'esbuild'; import fs from 'node:fs'; import path from 'node:path';
+const R = path.resolve(import.meta.dirname, '..'), N = path.join(R, 'node_modules'), D = path.join(R, 'dist'); fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D + '/tess/lang', { recursive: true });
+const cp = (a, b) => fs.cpSync(a, path.join(D, b), { recursive: true });
+const o = { bundle: true, minify: true, target: 'chrome138', legalComments: 'none', absWorkingDir: R, define: { 'process.env.NODE_ENV': '"production"', global: 'globalThis' }, logLevel: 'warning' };
+await Promise.all([build({ ...o, entryPoints: ['src/ui/app.js'], outfile: 'dist/app.js', format: 'esm' }), build({ ...o, entryPoints: ['src/ui/proc.worker.js'], outfile: 'dist/proc.worker.js', format: 'iife' })]);
+cp(N + '/pdfjs-dist/build/pdf.worker.min.mjs', 'pdf.worker.js'); for (const d of ['cmaps', 'standard_fonts', 'wasm', 'iccs']) cp(`${N}/pdfjs-dist/${d}`, 'pdf/' + d);
+cp(N + '/tesseract.js/dist/worker.min.js', 'tess/worker.js'); for (const v of ['relaxedsimd-lstm', 'simd-lstm', 'lstm']) cp(`${N}/tesseract.js-core/tesseract-core-${v}.wasm.js`, `tess/tesseract-core-${v}.wasm.js`);
+for (const l of ['srp', 'srp_latn', 'eng']) cp(`${N}/@tesseract.js-data/${l}/4.0.0_best_int/${l}.traineddata.gz`, `tess/lang/${l}.traineddata.gz`);
+const U = { 'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212', 'latin-ext': 'U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0', 'cyrillic': 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116' }; let css = '';
+for (const [f, F] of [['arimo', 'Arimo'], ['tinos', 'Tinos']]) for (const s of Object.keys(U)) for (const w of [400, 700]) for (const st of ['normal', 'italic']) { const n = `${f}-${s}-${w}-${st}.woff2`; cp(`${N}/@fontsource/${f}/files/${n}`, 'fonts/' + n); css += `@font-face{font-family:${F};font-weight:${w};font-style:${st};src:url(/fonts/${n}) format("woff2");unicode-range:${U[s]}}\n`; }
+for (const s of Object.keys(U)) { const n = `onest-${s}-wght-normal.woff2`; cp(`${N}/@fontsource-variable/onest/files/${n}`, 'fonts/' + n); css += `@font-face{font-family:Onest;font-weight:100 900;src:url(/fonts/${n}) format("woff2");unicode-range:${U[s]}}\n`; }
+fs.writeFileSync(D + '/fonts.css', css); cp(R + '/src/ui/index.html', 'index.html'); cp(R + '/src/ui/styles.css', 'styles.css'); cp(R + '/src/assets/glyphless.ttf', 'glyphless.ttf'); cp(R + '/src/assets/pomoc', 'pomoc'); if (fs.existsSync(R + '/build/icon.png')) cp(R + '/build/icon.png', 'icon.png');
+// Tekstovi licenci dijelova idu uz aplikaciju.
+{ const L = ['tesseract.js', 'tesseract.js-core', 'pdfjs-dist', 'pdf-lib', '@pdf-lib/fontkit', 'exceljs', 'docx', 'mammoth', 'utif2', '@fontsource-variable/onest', '@fontsource/arimo', '@fontsource/tinos']; let out = ''; for (const n of L) { const d = 'node_modules/' + n, f = fs.readdirSync(d).find((x) => /^licen[sc]e/i.test(x)); out += `== ${n} (${JSON.parse(fs.readFileSync(d + '/package.json', 'utf8')).license})\n\n${f ? fs.readFileSync(d + '/' + f, 'utf8') : ''}\n\n`; } fs.writeFileSync('dist/licence.txt', out); }
+console.log('dist gotov');

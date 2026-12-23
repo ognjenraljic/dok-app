@@ -1,0 +1,71 @@
+{
+  "number": "903-11/26",
+  "issueDate": "2026-11-30",
+  "currency": "BAM",
+  "supplier": {
+    "name": "Tehno Servis Bor d.o.o.",
+    "address": "Mladena Stojanovića 33, 79000 Prijedor",
+    "ib": "4400222330005",
+    "pdv": "400222330005",
+    "accounts": [
+      "5550071122334489"
+    ]
+  },
+  "buyer": {
+    "name": "Mljekara Kozara a.d.",
+    "address": "Omarska bb, 79203 Omarska",
+    "ib": "4400333440001"
+  },
+  "items": [
+    {
+      "no": 1,
+      "code": null,
+      "desc": "Servis rashladnog agregata",
+      "qty": 1,
+      "unit": "kom",
+      "price": 620,
+      "discount": null,
+      "base": 620,
+      "vatRate": 17,
+      "vat": 105.4,
+      "total": 725.4
+    },
+    {
+      "no": 2,
+      "code": null,
+      "desc": "Freon R449A",
+      "qty": 6,
+      "unit": "kg",
+      "price": 70,
+      "discount": null,
+      "base": 420,
+      "vatRate": 17,
+      "vat": 71.4,
+      "total": 491.4
+    },
+    {
+      "no": 3,
+      "code": null,
+      "desc": "Radni sat servisera",
+      "qty": 5,
+      "unit": "h",
+      "price": 40,
+      "discount": null,
+      "base": 200,
+      "vatRate": 17,
+      "vat": 34,
+      "total": 234
+    }
+  ],
+  "vat": [
+    {
+      "rate": 17,
+      "base": 1420,
+      "vat": 241.4
+    }
+  ],
+  "subtotal": 1420,
+  "vatTotal": 241.4,
+  "total": 1661.4,
+  "wrongSum": true
+}

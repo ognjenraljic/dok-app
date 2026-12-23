@@ -1,0 +1,74 @@
+{
+  "number": "312-1-1",
+  "issueDate": "2026-11-12",
+  "supplyDate": "2026-11-10",
+  "dueDate": "2026-11-27",
+  "currency": "EUR",
+  "supplier": {
+    "name": "Plavi Jadran Studio d.o.o.",
+    "address": "Ulica kralja Zvonimira 25, 21000 Split",
+    "ib": "55667788990",
+    "email": "info@plavijadran.example",
+    "phone": "+385 21 444 555",
+    "pdv": "HR55667788990",
+    "accounts": [
+      "HR6023600001101234567"
+    ]
+  },
+  "buyer": {
+    "name": "Hotel Borik d.d.",
+    "address": "Obala 3, 23000 Zadar",
+    "ib": "12345098768"
+  },
+  "items": [
+    {
+      "no": 1,
+      "code": "D-1",
+      "desc": "Izrada vizualnog identiteta",
+      "qty": 1,
+      "unit": "kom",
+      "price": 1250,
+      "discount": null,
+      "base": 1250,
+      "vatRate": 25,
+      "vat": 312.5,
+      "total": 1562.5
+    },
+    {
+      "no": 2,
+      "code": "D-2",
+      "desc": "Fotografiranje soba",
+      "qty": 14,
+      "unit": "sat",
+      "price": 45,
+      "discount": null,
+      "base": 630,
+      "vatRate": 25,
+      "vat": 157.5,
+      "total": 787.5
+    },
+    {
+      "no": 3,
+      "code": "T-9",
+      "desc": "Tisak brošura A5",
+      "qty": 1000,
+      "unit": "kom",
+      "price": 0.42,
+      "discount": null,
+      "base": 420,
+      "vatRate": 25,
+      "vat": 105,
+      "total": 525
+    }
+  ],
+  "vat": [
+    {
+      "rate": 25,
+      "base": 2300,
+      "vat": 575
+    }
+  ],
+  "subtotal": 2300,
+  "vatTotal": 575,
+  "total": 2875
+}

@@ -1,0 +1,54 @@
+{
+  "number": "14/2026",
+  "issueDate": "2026-11-28",
+  "dueDate": "2026-12-13",
+  "currency": "RSD",
+  "supplier": {
+    "name": "Јелена Видић ПР Преводи",
+    "address": "Цара Душана 15, 18000 Ниш",
+    "ib": "109988775",
+    "mb": "64123987",
+    "email": "jelena@prevodi.example",
+    "phone": "064 111 2233",
+    "accounts": [
+      "265-1234567-57"
+    ]
+  },
+  "buyer": {
+    "name": "Нова Фармација а.д.",
+    "address": "Немањина 2, 11000 Београд",
+    "ib": "101122338"
+  },
+  "items": [
+    {
+      "no": 1,
+      "code": null,
+      "desc": "Превод уговора са енглеског језика",
+      "qty": 24,
+      "unit": "стр",
+      "price": 1200,
+      "discount": null,
+      "base": 28800,
+      "vatRate": null,
+      "vat": null,
+      "total": 28800
+    },
+    {
+      "no": 2,
+      "code": null,
+      "desc": "Лектура текста упутства",
+      "qty": 10,
+      "unit": "стр",
+      "price": 450,
+      "discount": null,
+      "base": 4500,
+      "vatRate": null,
+      "vat": null,
+      "total": 4500
+    }
+  ],
+  "vat": [],
+  "subtotal": null,
+  "vatTotal": null,
+  "total": 33300
+}
